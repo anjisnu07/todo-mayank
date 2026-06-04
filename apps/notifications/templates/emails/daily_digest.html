@@ -1,0 +1,25 @@
+{% extends "emails/base_email.html" %}
+{% block subject %}Your tasks for today — {{ today }}{% endblock %}
+{% block content %}
+  <p>Good morning, {{ user.first_name }}!</p>
+  <p>Here is your task digest for <strong>{{ today|date:"l, N j, Y" }}</strong>. You have <strong>{{ tasks|length }}</strong> active task(s):</p>
+
+  {% for task in tasks %}
+    <div class="task-card" style="{% if task.is_overdue %}border-left-color: #dc2626;{% endif %}">
+      <div class="task-title">
+        {{ task.title }}
+        {% if task.is_overdue %}<span style="color: #dc2626; font-size: 12px; margin-left: 8px;">OVERDUE</span>{% endif %}
+      </div>
+      <div class="task-meta">
+        <span class="badge badge-{{ task.priority }}">{{ task.get_priority_display }}</span>
+        <span class="badge badge-{{ task.status }}">{{ task.get_status_display }}</span>
+        {% if task.due_date %}
+          <span style="font-size: 13px; color: #6b7280;">Due: {{ task.due_date|date:"N j, Y" }}</span>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+
+  <p>Stay productive and have a great day!</p>
+  <a href="{{ frontend_url }}" class="btn">Go to My Tasks</a>
+{% endblock %}

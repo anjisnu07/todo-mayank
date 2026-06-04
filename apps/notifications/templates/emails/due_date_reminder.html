@@ -1,0 +1,23 @@
+{% extends "emails/base_email.html" %}
+{% block subject %}Reminder: "{{ task.title }}" is due soon{% endblock %}
+{% block content %}
+  <p>Hi {{ user.first_name }},</p>
+  <p>This is a friendly reminder that the following task is due <strong>within the next 24 hours</strong>:</p>
+
+  <div class="task-card">
+    <div class="task-title">{{ task.title }}</div>
+    {% if task.description %}
+      <p style="margin: 4px 0 8px; color: #6b7280; font-size: 14px;">{{ task.description }}</p>
+    {% endif %}
+    <div class="task-meta">
+      <span class="badge badge-{{ task.priority }}">{{ task.get_priority_display }}</span>
+      <span class="badge badge-{{ task.status }}">{{ task.get_status_display }}</span>
+      {% if task.due_date %}
+        <span style="font-size: 13px; color: #6b7280;">Due: {{ task.due_date|date:"N j, Y g:i A" }}</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <p>Make sure to complete it before the deadline!</p>
+  <a href="{{ frontend_url }}" class="btn">Open Todo App</a>
+{% endblock %}

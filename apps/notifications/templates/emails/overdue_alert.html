@@ -1,0 +1,22 @@
+{% extends "emails/base_email.html" %}
+{% block subject %}You have {{ tasks|length }} overdue task(s){% endblock %}
+{% block content %}
+  <p>Hi {{ user.first_name }},</p>
+  <p>You have <strong>{{ tasks|length }} overdue task(s)</strong> that require your attention:</p>
+
+  {% for task in tasks %}
+    <div class="task-card" style="border-left-color: #dc2626;">
+      <div class="task-title" style="color: #dc2626;">{{ task.title }}</div>
+      <div class="task-meta">
+        <span class="badge badge-{{ task.priority }}">{{ task.get_priority_display }}</span>
+        <span class="badge badge-{{ task.status }}">{{ task.get_status_display }}</span>
+        {% if task.due_date %}
+          <span style="font-size: 13px; color: #dc2626;">Was due: {{ task.due_date|date:"N j, Y g:i A" }}</span>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+
+  <p>Please update or reschedule these tasks as soon as possible.</p>
+  <a href="{{ frontend_url }}" class="btn" style="background: #dc2626;">Review Overdue Tasks</a>
+{% endblock %}
